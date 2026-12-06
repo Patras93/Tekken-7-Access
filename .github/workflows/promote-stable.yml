@@ -63,12 +63,12 @@ jobs:
               else:
                   die("Nieznany SHA poprzedniego commita.")
               changed = subprocess.check_output(args, text=True).splitlines()
-              approved = [p for p in changed if re.fullmatch(r"release-status/\d+\.\d+\.\d+-PL\d+\.stable\.json", p)]
+              approved = [p for p in changed if re.fullmatch(r"release-status/\d+\.\d+\.\d+(?:-PL\d+)?\.stable\.json", p)]
               if len(approved) != 1:
                   die(f"Wymagany dokładnie jeden nowy plik zatwierdzenia, jest {approved!r}")
               tag = Path(approved[0]).name.removesuffix(".stable.json")
 
-          if not re.fullmatch(r"\d+\.\d+\.\d+-PL\d+", tag):
+          if not re.fullmatch(r"\d+\.\d+\.\d+(?:-PL\d+)?", tag):
               die("Nieprawidłowy tag.")
           marker = Path("release-status") / (tag + ".stable.json")
           if not marker.is_file():
